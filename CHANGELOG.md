@@ -7,6 +7,12 @@ ISO 8601 format.
 
 - Updated project files and release materials.
 
+## ReCQC 2.7 — 2026-11-28
+
+- Added a COCONUT system library with Mnova default predicted ¹³C and HSQC data.
+- Added online and offline system-library installation alongside the SDF input option.
+- Reused the ReCQC 2.6 peak assignment and scoring for all three matching modes.
+
 ## ReCQC Hungarian — 2026-03-15
 
 - Updated release.

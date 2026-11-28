@@ -16,6 +16,7 @@ ReCQC 是一款基于 13C NMR 与 HSQC 数据进行天然产物混合物去重�
 | ReCQC 2.0 Speed | Released / 正式版 | [`ReCQC2.0-speed`](ReCQC2.0-speed) | Faster execution of the ReCQC 2.0 workflow |
 | ReCQC 2.5 | Released / 正式版 | [`apps/recqc-hungarian`](apps/recqc-hungarian) | Matching release |
 | ReCQC 2.6 | Released / 正式版 | [`apps/recqc-2.6`](apps/recqc-2.6) | Score-maximizing peak assignment |
+| ReCQC 2.7 | [Released / 正式版](https://github.com/Qing-ui/ReCQC/releases/tag/ReCQC2.7) | [`apps/recqc-2.7`](apps/recqc-2.7) | ReCQC 2.6 matching with an optional COCONUT system library |
 
 All implementations are maintained as formal ReCQC projects. ReCQC 1.0
 and 2.0 are the versions described in the associated publication. Alternative
@@ -33,6 +34,7 @@ apps/
   recqc-2.0/          formal ReCQC 2.0 application
   recqc-hungarian/    ReCQC 2.5 Hungarian matching
   recqc-2.6/          ReCQC 2.6 application
+  recqc-2.7/          ReCQC 2.7 with the COCONUT system library
 ReCQC2.0-speed/       ReCQC 2.0 with faster matching
 docs/                 user documentation
 examples/data/        example SDF and spreadsheet data
@@ -85,6 +87,14 @@ ReCQC 2.6：
 ```powershell
 python apps/recqc-2.6/gui.py
 ```
+
+ReCQC 2.7 with the optional COCONUT library / 含 COCONUT 系统库的 ReCQC 2.7：
+
+```powershell
+python apps/recqc-2.7/recqc27.py
+```
+
+See the [ReCQC 2.7 guide](apps/recqc-2.7) for the Windows executable and system-library installation.
 
 ReCQC 2.0 Speed：
 
