@@ -141,6 +141,14 @@ def worker(work):
             with closing(sqlite3.connect(old)) as a, closing(sqlite3.connect(fresh)) as b:
                 assert a.execute(sql,qual).fetchall()==b.execute(sql,qual).fetchall(), (number,table)
 
+    # Joint results retain unmatched reference carbons with no query shift.
+    mol_id, name, *_ = actual[0]
+    with closing(sqlite3.connect(fresh)) as db:
+        db.execute("UPDATE carbon_scores SET user_shift=NULL WHERE mol_id=?", (mol_id,))
+        molecule = original._get_molecule(db, mol_id)
+        original._generate_c_score_plots(db, molecule, mol_id, name, str(work))
+    assert (work / f"mol_{mol_id}_c_user_shifts.png").stat().st_size > 0
+
 
 if __name__ == "__main__":
     worker(Path(sys.argv[1]))

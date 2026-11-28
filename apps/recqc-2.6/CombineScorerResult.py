@@ -439,7 +439,10 @@ class CombinedScorerGUI:
             mol=mol,
             highlight_atoms=[c["index"] for c in carbons],
             highlight_colors=[self._color_to_rgb(c["color"]) for c in carbons],
-            labels={c["index"]: f"{c['user_shift']:.1f}" for c in carbons},
+            labels={
+                c["index"]: f"{c['user_shift']:.1f}"
+                for c in carbons if c.get("user_shift") is not None
+            },
             filename=os.path.join(output_dir, f"mol_{mol_id}_c_user_shifts.png"),
         )
 
@@ -573,7 +576,10 @@ class CombinedScorerGUI:
             mol=mol,
             highlight_atoms=[c["index"] for c in carbons],
             highlight_colors=[self._color_to_rgb(c["color"]) for c in carbons],
-            labels={c["index"]: f"{c['user_shift']:.1f}" for c in carbons},
+            labels={
+                c["index"]: f"{c['user_shift']:.1f}"
+                for c in carbons if c.get("user_shift") is not None
+            },
             filename=os.path.join(output_dir, f"mol_{mol_id}_carbon_user_shifts.png"),
         )
 
